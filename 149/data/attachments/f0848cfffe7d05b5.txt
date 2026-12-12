@@ -1,2 +1,0 @@
-Browser: chrome
-Version: 157.0.8103.78
