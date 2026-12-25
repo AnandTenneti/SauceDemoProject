@@ -110,3 +110,6 @@ class CheckoutPage(BasePage):
             str: Validation error message.
         """
         return self.get_text(self.__ERROR_VALIDATION_MESSAGE)
+
+    def is_checkout_page_loaded(self):
+        return "checkout" in self.get_current_url()

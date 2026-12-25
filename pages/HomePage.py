@@ -3,6 +3,8 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import Select
 from pages.BasePage import BasePage
 from utils.common_utils import CommonUtils
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 
 
 class HomePage(BasePage):
@@ -59,16 +61,16 @@ class HomePage(BasePage):
         product_xpath = f"(//div[@class='inventory_item_name ' and text()='{product_name}']/parent::a)"
         self.find_element((By.XPATH, product_xpath)).click()
 
-    def select_sort_order(self, option):
-        """
-        Select a sorting option from the product sort dropdown.
+    # def select_sort_order(self, option):
+    #     """
+    #     Select a sorting option from the product sort dropdown.
 
-        Args:
-            option (str): Visible text of the sorting option.
-        """
-        dropdown = self.find_element(self.__PRODUCTS_SORT_ORDER)
-        select = Select(dropdown)
-        select.select_by_visible_text(option)
+    #     Args:
+    #         option (str): Visible text of the sorting option.
+    #     """
+    #     dropdown = self.find_element(self.__PRODUCTS_SORT_ORDER)
+    #     select = Select(dropdown)
+    #     select.select_by_visible_text(option)
 
     def get_all_product_names(self):
         """
@@ -129,11 +131,14 @@ class HomePage(BasePage):
             product_name (str): Name of the product to add.
         """
         formatted_name = CommonUtils.format_product_id(product_name)
+        # print(f"Original product: {product_name!r}")
+        # print(f"Formatted product: {formatted_name!r}")
 
         locator = (
             By.ID,
             f"add-to-cart-{formatted_name}"
         )
+        # print(f"Generated locator: {locator}")
         self.click(locator)
 
     def inventory_list_loaded(self):
@@ -148,3 +153,35 @@ class HomePage(BasePage):
 
     def is_inventory_page_loaded(self):
         return "inventory" in self.get_current_url()
+
+    def select_sort_order(self, sort_order):
+
+        dropdown = WebDriverWait(self.driver, 10).until(
+            EC.element_to_be_clickable(self.__PRODUCTS_SORT_ORDER)
+        )
+
+        Select(dropdown).select_by_visible_text(sort_order)
+
+    def click_on_remove_button_displayed(self, product_name):
+        formatted_name = CommonUtils.format_product_id(product_name)
+
+        locator = (
+            By.ID,
+            f"remove-{formatted_name}"
+        )
+        self.click(locator)
+
+    def is_add_to_cart_button_displayed(self, product_name):
+        formatted_name = CommonUtils.format_product_id(product_name)
+
+        locator = (
+            By.ID,
+            f"add-to-cart-{formatted_name}"
+        )
+
+        return WebDriverWait(self.driver, 10).until(
+            EC.visibility_of_element_located(locator)
+        ).is_displayed()
+
+        # except TimeoutException:
+        #     return False
