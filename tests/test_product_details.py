@@ -9,6 +9,7 @@ from utils.webdriver_utils import WebDriverUtils
 from utils.paths import TESTDATA
 
 
+
 class TestProductDetails:
     """
    Test suite for validating the Product Details page functionality.
@@ -101,3 +102,15 @@ class TestProductDetails:
         product_details_page.add_product_to_cart()
         assert product_details_page.is_remove_button_displayed(
         ), "Remove button is not displayed"
+
+    def test_go_to_product_details(self, seeded_driver):
+        home_page = HomePage(seeded_driver)
+        home_page.is_inventory_page_loaded()
+        WebDriverUtils.wait_until_elements_visible(seeded_driver,
+                                                   home_page.inventory_list_loaded())
+        home_page.click_product_by_name("Sauce Labs Backpack")
+        product_details_page = ProductDetailsPage(seeded_driver)
+        assert product_details_page.get_product_name() == "Sauce Labs Backpack"
+        header_page = HeaderPage(seeded_driver)
+        header_page.click_on_back_to_products()
+        assert home_page.is_inventory_page_loaded()

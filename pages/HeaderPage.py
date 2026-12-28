@@ -20,6 +20,7 @@ class HeaderPage(BasePage):
     __LOGOUT_LINK = (By.ID, "logout_sidebar_link")
     __CART_ICON = (By.CLASS_NAME, "shopping_cart_link")
     __SHOPPING_CART_BADGE = (By.CLASS_NAME, "shopping_cart_badge")
+    __BACK_TO_PRODUCTS = (By.ID, "back-to-products")
 
     def __init__(self, driver):
         """
@@ -64,6 +65,9 @@ class HeaderPage(BasePage):
             return 0
 
         return int(badges[0].text)
+
+    def click_on_back_to_products(self):
+        self.click(self.__BACK_TO_PRODUCTS)
 
     def logout(self):
         """
